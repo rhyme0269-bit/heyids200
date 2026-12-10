@@ -1,0 +1,14 @@
+{
+  "modification_id": "mod-010",
+  "feature_id": "feature-009",
+  "type": "bugfix",
+  "status": "applied",
+  "description": "修正 Next.js App Router favicon metadata 路徑；靜態發布時將根目錄帶 query 的 icon URL 改指向輸出的 _next/static/media 檔案，修復正式站頁籤與 Google 可抓取的圖示路徑。",
+  "created_at": "2026-12-10T00:00:00+08:00",
+  "impact_analysis": { "breaking_change": false, "affects_api": false, "risk_level": "low" },
+  "changes": {
+    "files": [
+      { "path": "scripts/publish.mjs", "change_type": "modified", "diff_summary": "靜態匯出時將 favicon、SVG/PNG icons 與 Apple touch icon 的 metadata href 指向實際輸出的 hashed media asset，並納入 BASE_PATH" }
+    ]
+  }
+}

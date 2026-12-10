@@ -1575,3 +1575,7 @@ https://rhyme0269-bit.github.io/heyids200
 ## 2026-12-09 — Dependency security
 - Resolved the 18 reported npm dependency vulnerabilities; upgraded Next.js and eslint-config-next to 16.5.1. Final npm audit reports zero vulnerabilities.
 - Verified static publishing for GitHub Pages and the custom domain with push disabled; local SQLite backups were created before each publish.
+
+## 2026-12-10 — Static favicon paths
+- Rewrote Next.js App Router favicon metadata URLs to their exported `/_next/static/media/` files during static publishing, including the configured base path.
+- Verified all seven icon links resolve to files in the generated custom-domain site. Production publish remains a separate operation.

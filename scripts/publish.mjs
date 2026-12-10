@@ -145,6 +145,29 @@ function rewriteImageUrls(html, map) {
   return html.replace(/\/api\/images\/([A-Za-z0-9_-]+)/g, (whole, key) => map[key] ?? whole);
 }
 
+function rewriteIconUrls(html) {
+  // Next.js App Router emits metadata icons as root URLs with the generated
+  // asset filename in the query string. A static host has no route handler for
+  // those URLs, so point them at the files copied from .next/static/media.
+  return html.replace(/<link\b[^>]*>/g, (tag) => {
+    if (!/\brel="(?:icon|apple-touch-icon)"/.test(tag)) return tag;
+
+    const hrefMatch = tag.match(/\bhref="\/[^"?]+\?([^"#]+)"/);
+    if (!hrefMatch) return tag;
+
+    const filename = hrefMatch[1];
+    if (!/^(?:favicon|icon\d*|apple-icon)\.[A-Za-z0-9_-]+\.(?:ico|svg|png)$/.test(filename)) {
+      return tag;
+    }
+
+    const assetPath = path.join(ROOT, ".next", "static", "media", filename);
+    if (!fs.existsSync(assetPath)) return tag;
+
+    const publicPath = `${BASE_PATH}/_next/static/media/${filename}`;
+    return tag.replace(hrefMatch[0], `href="${publicPath}"`);
+  });
+}
+
 function copyDir(from, to) {
   if (!fs.existsSync(from)) return;
   fs.mkdirSync(to, { recursive: true });
@@ -251,7 +274,7 @@ async function main() {
         failed++;
         continue;
       }
-      const html = rewriteImageUrls(await res.text(), imageMap);
+      const html = rewriteIconUrls(rewriteImageUrls(await res.text(), imageMap));
       const dest = page ? path.join(OUT, page, "index.html") : path.join(OUT, "index.html");
       fs.mkdirSync(path.dirname(dest), { recursive: true });
       fs.writeFileSync(dest, html);
