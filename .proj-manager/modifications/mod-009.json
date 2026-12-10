@@ -1,0 +1,17 @@
+{
+  "modification_id": "mod-009",
+  "feature_id": "feature-009",
+  "type": "enhancement",
+  "status": "applied",
+  "description": "依 issue #37 維持 gh-pages 僅保留現行版本，新增每次發布前的 SQLite 線上備份；本機保留最近 10 份並更新還原與異地備份文件。",
+  "created_at": "2026-12-09T00:00:00+08:00",
+  "impact_analysis": { "breaking_change": false, "affects_api": false, "risk_level": "medium" },
+  "changes": {
+    "files": [
+      { "path": "scripts/publish.mjs", "change_type": "modified", "diff_summary": "發布前透過 better-sqlite3 Database#backup 建立一致快照，保留最近 10 份；備份失敗時停止發布" },
+      { "path": ".gitignore", "change_type": "modified", "diff_summary": "忽略本機 backups/ 資料夾，防止私有網站資料推到公開 GitHub" },
+      { "path": "docs/資料備份.md", "change_type": "modified", "diff_summary": "說明自動備份、保留數量、異地複製與還原程序" },
+      { "path": "README.md", "change_type": "modified", "diff_summary": "更新發布後備份提示為發布前自動備份與異地副本提醒" }
+    ]
+  }
+}

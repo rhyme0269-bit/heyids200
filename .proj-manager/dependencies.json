@@ -9,7 +9,7 @@
       "purpose": "SQLite 資料庫驅動（同步 API，高效能）"
     },
     "next": {
-      "version": "16.2.10",
+      "version": "^16.5.1",
       "purpose": "React 全端框架（App Router, SSG, standalone output）"
     },
     "react": {
@@ -55,7 +55,7 @@
       "purpose": "程式碼品質與風格檢查"
     },
     "eslint-config-next": {
-      "version": "16.2.10",
+      "version": "^16.5.1",
       "purpose": "Next.js 專用 ESLint 設定"
     },
     "prettier": {
@@ -71,5 +71,5 @@
       "purpose": "TypeScript 編譯器"
     }
   },
-  "updated_at": "2026-07-17T00:00:00Z"
+  "updated_at": "2026-12-09T00:00:00Z"
 }

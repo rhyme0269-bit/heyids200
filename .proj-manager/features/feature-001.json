@@ -1,7 +1,7 @@
 {
   "feature_id": "feature-001",
   "name": "前台頁面",
-  "description": "官網前台完整頁面，包含首頁（Hero + 關於簡介 + 服務快覽 + CTA）、關於我們（事務所介紹、資歷 11 項、工作經驗 8 項、專長領域 6 項）、服務項目（9 項服務 + 服務流程 5 步驟）、常見問題（7 題 FAQ 手風琴）、聯絡我們（諮詢表單 + 聯絡資訊 + Google Maps）、小工具（6 個不動產試算器）。統一導覽順序：首頁 → 關於我們 → 服務項目 → 收費標準 → 小工具 → 常見問題 → 聯絡我們。大地色系設計（stone + amber）。",
+  "description": "官網前台完整頁面，包含首頁（雙欄 Hero + 關於簡介 + 服務快覽 + CTA）、關於我們、服務項目、常見問題、聯絡我們與不動產試算器。首頁版型依 #43 更新，繼續使用 CMS 與網站設定資料；Header 使用新品牌圖示，舊後台 logo 圖片保留。統一導覽順序與響應式設計。",
   "status": "completed",
   "created_at": "2026-07-17T00:00:00Z",
   "files": [
@@ -21,7 +21,13 @@
     "src/components/sections/ServicesPreview.tsx",
     "src/components/sections/CtaSection.tsx",
     "src/components/common/ContactForm.tsx",
-    "src/components/common/FaqAccordion.tsx"
+    "src/components/common/FaqAccordion.tsx",
+    "src/app/icon.svg",
+    "src/app/icon1.png",
+    "src/app/icon2.png",
+    "src/app/icon3.png",
+    "src/app/icon4.png",
+    "src/app/apple-icon.png"
   ],
   "dependencies": []
 }

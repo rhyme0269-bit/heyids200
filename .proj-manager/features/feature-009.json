@@ -1,7 +1,7 @@
 {
   "feature_id": "feature-009",
   "name": "GitHub Pages 自動預覽部署",
-  "description": "每次 push 到 main 自動部署靜態預覽到 GitHub Pages，頁面自動掃描、URL 自動偵測、支援自訂網域",
+  "description": "GitHub Pages 靜態發布：依本機 SQLite 資料庫建置網站、保留原有 gh-pages 覆蓋部署；每次發布前建立 SQLite 一致快照至本機 backups/，保留最近 10 份。",
   "status": "completed",
   "created_at": "2026-07-20T00:00:00Z",
   "files": [
@@ -9,7 +9,12 @@
     "next.config.ts",
     "src/lib/preview.ts",
     "src/components/common/PreviewBanner.tsx",
-    "src/components/common/PreviewGuard.tsx"
+    "src/components/common/PreviewGuard.tsx",
+    "scripts/publish.mjs",
+    ".gitignore",
+    "docs/資料備份.md"
   ],
-  "dependencies": ["feature-001"]
+  "dependencies": [
+    "feature-001"
+  ]
 }

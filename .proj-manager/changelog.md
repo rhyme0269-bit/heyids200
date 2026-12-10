@@ -1,3 +1,42 @@
+## [mod-008 / #43、#44：首頁設計與品牌圖示] - 2026-12-09T00:00:00+08:00
+
+### 變更類型
+
+功能修改
+
+### 目標功能
+
+feature-001 前台頁面
+
+### 修改描述
+
+採用首頁設計附件的雙欄 Hero、兩欄關於區與橫向 CTA；文字、案件數、電話與照片繼續使用現有資料庫和圖片設定。新增 Next.js App Router favicon 與多尺寸圖示，Header 顯示新的品牌 mark，舊上傳 logo 保留。
+
+### 影響評估
+
+- 風險等級: Medium
+- 受影響功能: 首頁、Header、metadata icons
+- 破壞性變更: No
+
+## [mod-009 / #37：發布前資料庫自動備份] - 2026-12-09T00:00:00+08:00
+
+### 變更類型
+
+功能新增
+
+### 目標功能
+
+feature-009 GitHub Pages 自動預覽部署
+
+### 修改描述
+
+維持 gh-pages 每次覆蓋部署；執行 publish 時先用 SQLite 線上備份 API 建立本機資料庫快照，保留最近 10 份。備份失敗會停止發布。更新使用手冊，提醒使用者定期將 `data/` 與 `backups/` 複製到其他裝置。
+
+### 影響評估
+
+- 風險等級: Medium
+- 受影響功能: 靜態發布、資料備份
+- 破壞性變更: No
 # Changelog
 
 ## [docs: 後台使用手冊與文件同步近期變更] - 2026-08-26T08:00:00Z
@@ -1531,3 +1570,8 @@ https://rhyme0269-bit.github.io/heyids200
 - SEO 結構化資料、sitemap、robots.txt
 - Docker + Nginx 部署方案
 - 靜態預覽 HTML（docs/preview.html）
+
+
+## 2026-12-09 — Dependency security
+- Resolved the 18 reported npm dependency vulnerabilities; upgraded Next.js and eslint-config-next to 16.5.1. Final npm audit reports zero vulnerabilities.
+- Verified static publishing for GitHub Pages and the custom domain with push disabled; local SQLite backups were created before each publish.

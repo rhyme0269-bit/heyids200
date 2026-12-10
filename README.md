@@ -109,7 +109,7 @@ npm run publish
 
 > - 第一次發布前，請先確認 `.env` 的 `NEXT_PUBLIC_SITE_URL` 已填入正式網址
 > - 只想先產生檔案、不要上線：`SKIP_PUSH=1 npm run publish`
-> - 每次發布後，畫面會提醒您備份
+> - 每次發布前會自動備份資料庫至 `backups/`，保留最近 10 份；仍請定期複製到其他裝置，詳見[資料備份](docs/資料備份.md)
 
 ---
 

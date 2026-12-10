@@ -24,3 +24,6 @@ tsconfig.tsbuildinfo
 
 # 靜態網站產出
 _site/
+
+# Local, timestamped database snapshots (contain private site data)
+backups/

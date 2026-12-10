@@ -21,6 +21,8 @@ const require = createRequire(import.meta.url);
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, "_site");
 const DB_PATH = path.join(ROOT, "data", "oneness.db");
+const BACKUP_DIR = path.join(ROOT, "backups");
+const BACKUP_LIMIT = 10;
 const PORT = Number(process.env.PUBLISH_PORT || 4321);
 const BRANCH = process.env.PUBLISH_BRANCH || "gh-pages";
 const ORIGIN = `http://127.0.0.1:${PORT}`;
@@ -154,10 +156,60 @@ function copyDir(from, to) {
   }
 }
 
+async function createDatabaseBackup() {
+  if (!fs.existsSync(DB_PATH)) {
+    log("找不到 data/oneness.db，略過自動備份（首次啟動前可能尚未建立資料庫）");
+    return null;
+  }
+
+  fs.mkdirSync(BACKUP_DIR, { recursive: true });
+  const stamp = new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
+  let filename = `oneness-${stamp}.db`;
+  let suffix = 1;
+  while (fs.existsSync(path.join(BACKUP_DIR, filename))) {
+    filename = `oneness-${stamp}-${suffix++}.db`;
+  }
+  const destination = path.join(BACKUP_DIR, filename);
+  const Database = require("better-sqlite3");
+  const db = new Database(DB_PATH, { readonly: true, fileMustExist: true });
+
+  try {
+    await db.backup(destination);
+  } catch (error) {
+    throw new Error(`資料庫自動備份失敗，已停止發布：${error.message}`);
+  } finally {
+    db.close();
+  }
+
+  log(`  已建立本機備份：backups/${filename}`);
+
+  try {
+    const backups = fs
+      .readdirSync(BACKUP_DIR)
+      .filter((name) => /^oneness-\d{14}(?:-\d+)?\.db$/.test(name))
+      .map((name) => ({
+        name,
+        modified: fs.statSync(path.join(BACKUP_DIR, name)).mtimeMs,
+      }))
+      .sort((a, b) => b.modified - a.modified);
+
+    for (const old of backups.slice(BACKUP_LIMIT)) {
+      fs.unlinkSync(path.join(BACKUP_DIR, old.name));
+      log(`  已清除較舊備份：${old.name}`);
+    }
+  } catch (error) {
+    log(`  ⚠️ 備份已完成，但無法清除舊備份：${error.message}`);
+  }
+
+  return destination;
+}
 async function main() {
   log("\n=== 產生靜態網站 ===\n");
   log(`網址設定：${SITE_URL || "（未設定，使用 GitHub Pages 預設網址）"}`);
   log(`路徑前綴：${BASE_PATH || "（根目錄）"}\n`);
+
+  log("[備份] 建立發布前資料庫快照…");
+  const backupPath = await createDatabaseBackup();
 
   log("[1/6] 建置網站…");
   const build = spawnSync("npm", ["run", "build"], {
@@ -238,7 +290,7 @@ async function main() {
       publishToGitHub();
     }
 
-    printBackupReminder();
+    printBackupReminder(backupPath);
   } finally {
     server.kill();
   }
@@ -293,34 +345,25 @@ function run(cmd, args) {
 }
 
 /**
- * 網站內容只存在這台電腦上，備份由使用者自行負責，這裡每次發布後提醒一次。
- * 一併顯示檔案日期與大小，方便對照備份的是不是最新的。
+ * 顯示發布前建立的本機快照，並提醒使用者另存到其他裝置或雲端。
  */
-function printBackupReminder() {
+function printBackupReminder(backupPath) {
   if (!fs.existsSync(DB_PATH)) return;
 
   const stat = fs.statSync(DB_PATH);
   const size = (stat.size / 1024 / 1024).toFixed(1);
   const date = stat.mtime.toLocaleDateString("zh-TW");
-  const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-  const isWindows = process.platform === "win32";
 
   log("\n────────────────────────────────────────");
-  log("⚠️  請記得備份網站內容");
+  if (backupPath) {
+    log(`✓ 發布前自動備份：${path.relative(ROOT, backupPath)}`);
+    log(`  本機最多保留最近 ${BACKUP_LIMIT} 份版本，備份只存在這台電腦。`);
+  }
   log("────────────────────────────────────────");
-  log(`您在後台編輯的所有文字與圖片，都存在這個檔案裡：`);
-  log(`  data/oneness.db（${size} MB，最後修改 ${date}）`);
-  log("");
-  log("這台電腦若損壞或遺失，未備份的內容將無法復原。");
-  log("建議複製一份到雲端硬碟或隨身碟：");
-  log("");
-  log(
-    isWindows
-      ? `  copy data\\oneness.db "D:\\備份\\oneness-${stamp}.db"`
-      : `  cp data/oneness.db ~/備份/oneness-${stamp}.db`
-  );
-  log("");
-  log("此檔案包含後台密碼，請勿公開分享或上傳到公開的網路空間。");
+  log(`網站內容資料庫：data/oneness.db（${size} MB，最後修改 ${date}）`);
+  log("若電腦損壞或遺失，本機資料庫和自動備份都可能無法復原。");
+  log("請定期將 data/ 與 backups/ 複製到雲端硬碟或另一個裝置。");
+  log("資料庫包含後台帳號資訊，請勿上傳至公開空間或程式碼儲存庫。");
   log("────────────────────────────────────────\n");
 }
 

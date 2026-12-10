@@ -1,0 +1,22 @@
+{
+  "modification_id": "mod-008",
+  "feature_id": "feature-001",
+  "type": "enhancement",
+  "status": "applied",
+  "description": "依 GitHub issues #43、#44 更新首頁設計與品牌圖示：採雙欄 Hero、CMS 動態內容、簡化關於區與橫向 CTA；新增 App Router favicon、SVG/PNG icons 與 Apple touch icon，Header 換成品牌圖示並保留舊上傳圖檔。",
+  "created_at": "2026-12-09T00:00:00+08:00",
+  "impact_analysis": { "breaking_change": false, "affects_api": false, "risk_level": "medium" },
+  "changes": {
+    "files": [
+      { "path": "src/app/layout.tsx", "change_type": "modified", "diff_summary": "移除後台舊 logo image prop；App Router 以 src/app 的 favicon/icon/apple-icon 檔案自動輸出圖示 metadata" },
+      { "path": "src/components/layout/Header.tsx", "change_type": "modified", "diff_summary": "使用 public/brand/files/logo-mark.svg 顯示新圖示，保留原資料庫圖片" },
+      { "path": "src/components/sections/HeroSection.tsx", "change_type": "modified", "diff_summary": "套用設計附件的雙欄 Hero、主視覺照片、諮詢 CTA 與三項動態數據" },
+      { "path": "src/components/sections/AboutPreview.tsx", "change_type": "modified", "diff_summary": "採兩欄介紹與功能列表，延續資料庫文字並避免首頁重複顯示統計數據" },
+      { "path": "src/components/sections/CtaSection.tsx", "change_type": "modified", "diff_summary": "改為橫向聯絡 CTA，電話從網站設定讀取並與 Hero 按鈕統一高度" },
+      { "path": "src/app/favicon.ico", "change_type": "modified", "diff_summary": "替換為新 favicon.ico" },
+      { "path": "src/app/icon.svg", "change_type": "added", "diff_summary": "新增品牌 SVG favicon" },
+      { "path": "src/app/icon1.png–icon4.png", "change_type": "added", "diff_summary": "新增 16/32/192/512 PNG app icons" },
+      { "path": "src/app/apple-icon.png", "change_type": "added", "diff_summary": "新增 Apple touch icon" }
+    ]
+  }
+}
